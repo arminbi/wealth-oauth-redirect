@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Returning to Wealth Manager…</title>
+    <style>
+      body {
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        background: #0f1115;
+        color: #e7eaf0;
+        display: grid;
+        place-items: center;
+        height: 100vh;
+        margin: 0;
+        text-align: center;
+      }
+      a { color: #4f8cff; }
+    </style>
+  </head>
+  <body>
+    <div>
+      <h2>Returning to Wealth Manager…</h2>
+      <p class="muted">If nothing happens, <a id="manual" href="#">click here</a>.</p>
+    </div>
+    <script>
+      // Plaid redirects here after OAuth, carrying ?oauth_state_id=... in the URL.
+      // Forward that to the desktop app via its custom scheme to resume Plaid Link.
+      var target = 'wealthmanager://oauth' + (window.location.search || '')
+      document.getElementById('manual').setAttribute('href', target)
+      window.location.href = target
+    </script>
+  </body>
+</html>
